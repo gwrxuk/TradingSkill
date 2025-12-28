@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  mcp-executor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mcp-code-executor
+    volumes:
+      # Mount workspace for state persistence
+      - ./workspace:/app/workspace
+      # Mount skills for hot-reloading during development
+      - ./skills:/app/skills
+      # Mount servers for tool discovery
+      - ./servers:/app/servers
+    environment:
+      - NODE_ENV=development
+      - MCP_WORKSPACE=/app/workspace
+      - MCP_SERVERS_PATH=/app/servers
+      - MCP_SKILLS_PATH=/app/skills
+    networks:
+      - mcp-network
+    # Resource limits for sandboxing
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    # Security options
+    security_opt:
+      - no-new-privileges:true
+    read_only: false
+    tmpfs:
+      - /tmp:size=100M
+    stdin_open: true
+    tty: true
+
+  # Optional: Redis for caching and pub/sub
+  redis:
+    image: redis:7-alpine
+    container_name: mcp-redis
+    networks:
+      - mcp-network
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+
+networks:
+  mcp-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+

@@ -1,0 +1,14 @@
+node_modules
+dist
+*.log
+.git
+.gitignore
+.env
+*.md
+!README.md
+.DS_Store
+coverage
+.nyc_output
+*.test.ts
+*.spec.ts
+

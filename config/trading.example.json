@@ -1,0 +1,36 @@
+{
+  "trading": {
+    "symbols": ["BTC/USDT", "ETH/USDT"],
+    "interval": 60000,
+    "paperTrading": true,
+    "maxPositions": 3,
+    "logPath": "workspace/transactions.csv"
+  },
+  "strategy": {
+    "basePositionSize": 100,
+    "maxPositionSize": 1000,
+    "riskPerTrade": 0.02,
+    "minConfidence": 0.6,
+    "minStrength": "moderate",
+    "stopLossPercent": 0.02,
+    "takeProfitPercent": 0.04,
+    "trailingStop": false,
+    "trailingStopPercent": 0.015
+  },
+  "exchange": {
+    "name": "binance",
+    "apiKey": "",
+    "apiSecret": ""
+  },
+  "logging": {
+    "level": "info",
+    "verbose": false,
+    "enableTokenization": false
+  },
+  "notifications": {
+    "slackEnabled": false,
+    "slackWebhookUrl": "",
+    "slackChannel": "trading-alerts"
+  }
+}
+
